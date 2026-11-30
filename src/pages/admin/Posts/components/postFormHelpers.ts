@@ -30,9 +30,13 @@ export interface PostFormValues {
   aboutNotice: string;
   aboutWarnings: string;
   noList: string;
+  aboutContent: string;
+  customAttributes: { key: string; value: string }[];
   workingHours: string;
   workingDays: string;
+  scheduleNotice: string;
   screeningRequirements: string;
+  depositRequired: boolean;
   depositAmount: string;
   screeningInstructions: string;
 }
@@ -44,38 +48,38 @@ export const DEFAULT_POST_FORM: PostFormValues = {
   category: 'Escort',
   age: 25,
   gender: 'Female',
-  ethnicity: 'White',
-  height: '5 ft 7 in',
-  bodyType: 'Curvy',
-  serviceType: 'Incall, Outcall',
-  city: 'Norwalk',
-  state: 'California',
+  ethnicity: '',
+  height: '',
+  bodyType: '',
+  serviceType: '',
+  city: '',
+  state: '',
   country: 'USA',
-  phone: '(408) 403-1569',
-  donations: 'Ask',
-  paymentMethods: 'Cash, Paypal, Zelle, Apple Pay',
-  mainImage:
-    'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=80',
+  phone: '',
+  donations: '',
+  paymentMethods: '',
+  mainImage: '',
   images: [],
-  eyes: 'Brown',
-  hair: 'White',
-  hairLength: 'To butt',
-  grooming: 'Bald',
-  chest: '30 - 32 DD',
+  eyes: '',
+  hair: '',
+  hairLength: '',
+  grooming: '',
+  chest: '',
   piercings: false,
   tattoos: false,
   smoke: false,
-  aboutNotice:
-    "🚗💨 OUTCALLS require 60 Deposit 🚗💨 I'll make the drive if you make the deposit!! ❤️",
-  aboutWarnings: '⚠️ 🚫No Gpe 🚫No service 🚫No gfe 🚫No bbbi 🚫No Bare ⚠️',
-  noList: 'BBBJ, DFK, COF, FOV, CIM, LFK, RIV, DATY',
-  workingHours: '10:00 AM - 11:00 PM',
-  workingDays: 'Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday',
-  screeningRequirements:
-    'Two references from recognized providers or employment & LinkedIn verification.',
-  depositAmount: '$60 for outcalls',
-  screeningInstructions:
-    'Please text with your name, screening info, date, time and duration requested.'
+  aboutNotice: '',
+  aboutWarnings: '',
+  noList: '',
+  aboutContent: '',
+  customAttributes: [],
+  workingHours: '',
+  workingDays: '',
+  scheduleNotice: '',
+  screeningRequirements: '',
+  depositRequired: false,
+  depositAmount: '',
+  screeningInstructions: ''
 };
 
 export function postToFormValues(p: Post): PostFormValues {
@@ -86,15 +90,15 @@ export function postToFormValues(p: Post): PostFormValues {
     category: p.category || 'Escort',
     age: p.age ?? 25,
     gender: p.gender || 'Female',
-    ethnicity: p.ethnicity || 'White',
-    height: p.height || '5 ft 7 in',
-    bodyType: p.bodyType || 'Curvy',
-    serviceType: Array.isArray(p.serviceType) ? p.serviceType.join(', ') : 'Incall, Outcall',
+    ethnicity: p.ethnicity || '',
+    height: p.height || '',
+    bodyType: p.bodyType || '',
+    serviceType: Array.isArray(p.serviceType) ? p.serviceType.join(', ') : '',
     city: p.location?.city || '',
     state: p.location?.state || '',
     country: p.location?.country || 'USA',
     phone: p.contact?.phone || '',
-    donations: p.donations || 'Ask',
+    donations: p.donations || '',
     paymentMethods: Array.isArray(p.paymentMethods) ? p.paymentMethods.join(', ') : '',
     mainImage: p.mainImage || '',
     images: p.images || [],
@@ -109,11 +113,15 @@ export function postToFormValues(p: Post): PostFormValues {
     aboutNotice: p.aboutSection?.notice || '',
     aboutWarnings: p.aboutSection?.warnings || '',
     noList: Array.isArray(p.aboutSection?.noList) ? p.aboutSection.noList.join(', ') : '',
+    aboutContent: p.aboutSection?.content || '',
+    customAttributes: Array.isArray(p.attributes?.customAttributes) ? p.attributes.customAttributes : [],
     workingHours: p.scheduleSection?.workingHours || '',
     workingDays: Array.isArray(p.scheduleSection?.workingDays)
       ? p.scheduleSection.workingDays.join(', ')
       : '',
+    scheduleNotice: p.scheduleSection?.notice || '',
     screeningRequirements: p.screeningSection?.requirements || '',
+    depositRequired: p.screeningSection?.depositRequired ?? true,
     depositAmount: p.screeningSection?.depositAmount || '',
     screeningInstructions: p.screeningSection?.instructions || ''
   };
@@ -165,11 +173,13 @@ export function formValuesToPayload(form: PostFormValues): Record<string, unknow
       chest: form.chest.trim(),
       piercings: form.piercings,
       tattoos: form.tattoos,
-      smoke: form.smoke
+      smoke: form.smoke,
+      customAttributes: form.customAttributes.filter((a) => a.key.trim() && a.value.trim())
     },
     aboutSection: {
       notice: form.aboutNotice,
       warnings: form.aboutWarnings,
+      content: form.aboutContent,
       noList: form.noList
         .split(',')
         .map((s) => s.trim())
@@ -177,6 +187,7 @@ export function formValuesToPayload(form: PostFormValues): Record<string, unknow
     },
     scheduleSection: {
       workingHours: form.workingHours,
+      notice: form.scheduleNotice,
       workingDays: form.workingDays
         .split(',')
         .map((s) => s.trim())
@@ -184,7 +195,7 @@ export function formValuesToPayload(form: PostFormValues): Record<string, unknow
     },
     screeningSection: {
       requirements: form.screeningRequirements,
-      depositRequired: true,
+      depositRequired: form.depositRequired,
       depositAmount: form.depositAmount,
       instructions: form.screeningInstructions
     }

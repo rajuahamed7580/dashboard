@@ -12,9 +12,7 @@ export interface CustomUrlsQueryParams {
 export interface CustomUrlPayload {
   post: string;
   country: string;
-  state: string;
-  city: string;
-  username: string;
+  title: string;
   shortTitle?: string;
   isActive?: boolean;
 }

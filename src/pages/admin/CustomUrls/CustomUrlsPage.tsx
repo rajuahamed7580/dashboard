@@ -32,9 +32,7 @@ function sanitizeSegment(value: string, separator: '-' | '_' = '-'): string {
 const EMPTY_FORM = {
   post: '',
   country: 'USA',
-  state: '',
-  city: '',
-  username: '',
+  title: '',
   shortTitle: '',
   isActive: true
 };
@@ -115,9 +113,7 @@ export default function CustomUrlsPage() {
       ...prev,
       post: postId,
       country: sanitizeSegment(selected.location?.country || prev.country || 'USA', '-'),
-      state: sanitizeSegment(selected.location?.state || prev.state || '', '-'),
-      city: sanitizeSegment(selected.location?.city || prev.city || '', '-'),
-      username: sanitizeSegment(selected.displayName || selected.slug || '', '_').toLowerCase()
+      title: sanitizeSegment(selected.displayName || selected.slug || '', '_').toLowerCase()
     }));
   };
 
@@ -132,9 +128,7 @@ export default function CustomUrlsPage() {
     setForm({
       post: postId,
       country: item.country,
-      state: item.state,
-      city: item.city,
-      username: item.username,
+      title: item.title,
       shortTitle: item.shortTitle || '',
       isActive: item.isActive
     });
@@ -151,15 +145,13 @@ export default function CustomUrlsPage() {
     const payload = {
       post: form.post,
       country: sanitizeSegment(form.country, '-'),
-      state: sanitizeSegment(form.state, '-'),
-      city: sanitizeSegment(form.city, '-'),
-      username: sanitizeSegment(form.username, '_'),
+      title: sanitizeSegment(form.title, '_'),
       shortTitle: form.shortTitle.trim(),
       isActive: form.isActive
     };
 
-    if (!payload.country || !payload.state || !payload.city || !payload.username) {
-      showToast('Country, State, City, and Username segments are all required.', 'error');
+    if (!payload.country || !payload.title) {
+      showToast('Country and Title segments are required.', 'error');
       return;
     }
 
@@ -184,7 +176,7 @@ export default function CustomUrlsPage() {
   const handleToggleActive = async (item: CustomUrlItem) => {
     try {
       await customUrlService.updateCustomUrl(item._id, { isActive: !item.isActive });
-      showToast(`URL /${item.country}/${item.state}/${item.city}/${item.username} is now ${!item.isActive ? 'active' : 'disabled'}.`);
+      showToast(`URL /${item.country}/${item.title} is now ${!item.isActive ? 'active' : 'disabled'}.`);
       void loadUrls();
     } catch (err) {
       showToast(err instanceof Error ? err.message : 'Failed to update status.', 'error');
@@ -192,7 +184,7 @@ export default function CustomUrlsPage() {
   };
 
   const handleCopyUrl = async (item: CustomUrlItem) => {
-    const fullUrl = buildWebsiteUrl(`/${item.country}/${item.state}/${item.city}/${item.username}`);
+    const fullUrl = buildWebsiteUrl(`/${item.country}/${item.title}`);
     if (!fullUrl) return;
     try {
       await navigator.clipboard.writeText(fullUrl);
@@ -226,7 +218,7 @@ export default function CustomUrlsPage() {
     setSearchQuery(searchInput.trim());
   };
 
-  const previewPath = `/${sanitizeSegment(form.country || 'USA', '-')}/${sanitizeSegment(form.state || 'California', '-')}/${sanitizeSegment(form.city || 'Norwalk', '-')}/${sanitizeSegment(form.username || 'miaa_snow', '_')}`;
+  const previewPath = `/${sanitizeSegment(form.country || 'USA', '-')}/${sanitizeSegment(form.title || 'miaa_snow', '_')}`;
   const previewUrl = buildWebsiteUrl(previewPath);
 
   const columns: DataTableColumn<CustomUrlItem>[] = [
@@ -234,7 +226,7 @@ export default function CustomUrlsPage() {
       key: 'url',
       header: 'Custom URL',
       render: (item) => {
-        const path = `/${item.country}/${item.state}/${item.city}/${item.username}`;
+        const path = `/${item.country}/${item.title}`;
         const fullUrl = buildWebsiteUrl(path);
         return (
           <div className="min-w-0">
@@ -319,7 +311,7 @@ export default function CustomUrlsPage() {
       header: 'Actions',
       align: 'right',
       render: (item) => {
-        const fullUrl = buildWebsiteUrl(`/${item.country}/${item.state}/${item.city}/${item.username}`);
+        const fullUrl = buildWebsiteUrl(`/${item.country}/${item.title}`);
         return (
           <div className="inline-flex items-center justify-end gap-1.5 flex-wrap">
             <button
@@ -438,41 +430,13 @@ export default function CustomUrlsPage() {
 
           <div>
             <label className="block text-xs font-semibold text-slate-300 mb-1.5">
-              State *
+              Title Segment *
             </label>
             <input
               type="text"
               required
-              value={form.state}
-              onChange={(e) => setForm({ ...form, state: e.target.value })}
-              placeholder="e.g. California"
-              className="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-blue-500"
-            />
-          </div>
-
-          <div>
-            <label className="block text-xs font-semibold text-slate-300 mb-1.5">
-              City *
-            </label>
-            <input
-              type="text"
-              required
-              value={form.city}
-              onChange={(e) => setForm({ ...form, city: e.target.value })}
-              placeholder="e.g. Norwalk"
-              className="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-blue-500"
-            />
-          </div>
-
-          <div>
-            <label className="block text-xs font-semibold text-slate-300 mb-1.5">
-              Username / Short Title Segment *
-            </label>
-            <input
-              type="text"
-              required
-              value={form.username}
-              onChange={(e) => setForm({ ...form, username: e.target.value })}
+              value={form.title}
+              onChange={(e) => setForm({ ...form, title: e.target.value })}
               placeholder="e.g. miaa_snow"
               className="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-blue-500"
             />
@@ -548,7 +512,7 @@ export default function CustomUrlsPage() {
             type="search"
             value={searchInput}
             onChange={(e) => setSearchInput(e.target.value)}
-            placeholder="Search by country, state, city, username, or post..."
+            placeholder="Search by country, title, or post..."
             className="w-full pl-9 pr-3 py-2 rounded-lg bg-slate-950 border border-slate-800 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-blue-500"
           />
         </div>
@@ -586,7 +550,7 @@ export default function CustomUrlsPage() {
           loading={loading}
           caption="Custom profile URLs table"
           emptyTitle="No custom URLs configured yet"
-          emptyDescription="Use the form above to map /Country/State/City/username paths to any profile post."
+          emptyDescription="Use the form above to map /Country/title paths to any profile post."
           footer={<Pagination meta={meta} onPageChange={setPage} />}
         />
       )}
@@ -594,7 +558,7 @@ export default function CustomUrlsPage() {
       <ConfirmDialog
         open={Boolean(deleteTarget)}
         title="Delete Custom URL?"
-        description={`Are you sure you want to delete "/${deleteTarget?.country}/${deleteTarget?.state}/${deleteTarget?.city}/${deleteTarget?.username}"? The underlying profile post will remain untouched.`}
+        description={`Are you sure you want to delete "/${deleteTarget?.country}/${deleteTarget?.title}"? The underlying profile post will remain untouched.`}
         confirmLabel="Delete URL"
         loading={deleting}
         onConfirm={handleConfirmDelete}

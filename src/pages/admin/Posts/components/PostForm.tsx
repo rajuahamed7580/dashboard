@@ -445,9 +445,60 @@ export default function PostForm({
             </label>
           ))}
         </div>
+
+        <div className="pt-3 space-y-2">
+          <div className="text-xs font-semibold text-slate-300">Custom Attributes</div>
+          {form.customAttributes.map((attr, idx) => (
+            <div key={idx} className="flex gap-2">
+              <input
+                type="text"
+                placeholder="Label"
+                value={attr.key}
+                onChange={(e) =>
+                  setForm({
+                    ...form,
+                    customAttributes: form.customAttributes.map((a, i) => (i === idx ? { ...a, key: e.target.value } : a))
+                  })
+                }
+                className={inputClass}
+              />
+              <input
+                type="text"
+                placeholder="Value"
+                value={attr.value}
+                onChange={(e) =>
+                  setForm({
+                    ...form,
+                    customAttributes: form.customAttributes.map((a, i) => (i === idx ? { ...a, value: e.target.value } : a))
+                  })
+                }
+                className={inputClass}
+              />
+              <button
+                type="button"
+                onClick={() =>
+                  setForm({ ...form, customAttributes: form.customAttributes.filter((_, i) => i !== idx) })
+                }
+                className="px-3 text-xs text-red-400 hover:text-red-300"
+              >
+                Remove
+              </button>
+            </div>
+          ))}
+          <button
+            type="button"
+            onClick={() =>
+              setForm({ ...form, customAttributes: [...form.customAttributes, { key: '', value: '' }] })
+            }
+            className="text-xs text-blue-400 hover:text-blue-300"
+          >
+            + Add attribute
+          </button>
+        </div>
       </section>
 
       {/* About, Schedule & Screening Sections */}
+
       <section className="bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-5">
         <h3 className="text-base font-bold text-white">Profile Sections Configuration</h3>
 
@@ -489,6 +540,18 @@ export default function PostForm({
               className={inputClass}
             />
           </div>
+          <div>
+            <label htmlFor="about-content" className="block text-xs font-semibold text-slate-300 mb-1">
+              About Description
+            </label>
+            <textarea
+              id="about-content"
+              rows={3}
+              value={form.aboutContent}
+              onChange={(e) => setForm({ ...form, aboutContent: e.target.value })}
+              className={inputClass}
+            />
+          </div>
         </div>
 
         <div className="pt-4 border-t border-slate-800 space-y-3">
@@ -515,6 +578,18 @@ export default function PostForm({
                 type="text"
                 value={form.workingDays}
                 onChange={(e) => setForm({ ...form, workingDays: e.target.value })}
+                className={inputClass}
+              />
+            </div>
+            <div className="md:col-span-2">
+              <label htmlFor="sched-notice" className="block text-xs font-semibold text-slate-300 mb-1">
+                Schedule Notice
+              </label>
+              <input
+                id="sched-notice"
+                type="text"
+                value={form.scheduleNotice}
+                onChange={(e) => setForm({ ...form, scheduleNotice: e.target.value })}
                 className={inputClass}
               />
             </div>
@@ -548,6 +623,14 @@ export default function PostForm({
                 className={inputClass}
               />
             </div>
+            <label className="flex items-center gap-2 text-xs font-semibold text-slate-300">
+              <input
+                type="checkbox"
+                checked={form.depositRequired}
+                onChange={(e) => setForm({ ...form, depositRequired: e.target.checked })}
+              />
+              Deposit required
+            </label>
             <div>
               <label htmlFor="screen-inst" className="block text-xs font-semibold text-slate-300 mb-1">
                 Instructions

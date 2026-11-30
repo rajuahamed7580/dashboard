@@ -66,15 +66,18 @@ export interface Post {
     piercings?: boolean;
     tattoos?: boolean;
     smoke?: boolean;
+    customAttributes?: { key: string; value: string }[];
   };
   aboutSection?: {
     notice?: string;
     warnings?: string;
     noList?: string[];
+    content?: string;
   };
   scheduleSection?: {
     workingHours?: string;
     workingDays?: string[];
+    notice?: string;
   };
   screeningSection?: {
     requirements?: string;
@@ -188,9 +191,7 @@ export interface CustomUrlItem {
         };
       };
   country: string;
-  state: string;
-  city: string;
-  username: string;
+  title: string;
   normalizedPath: string;
   shortTitle?: string;
   isActive: boolean;

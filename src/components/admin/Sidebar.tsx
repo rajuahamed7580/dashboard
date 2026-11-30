@@ -92,13 +92,13 @@ export default function Sidebar({
     return (
       <div className="flex flex-col h-full bg-slate-900 border-r border-slate-800">
         {/* Brand Header */}
-        <div className="h-16 px-4 flex items-center justify-between border-b border-slate-800 flex-shrink-0">
+        <div className="h-16 px-4 flex items-center justify-between border-b border-slate-800 shrink-0">
           <Link
             to="/admin/dashboard"
             onClick={isMobile ? onCloseMobile : undefined}
             className="flex items-center gap-2.5 min-w-0"
           >
-            <div className="w-9 h-9 rounded-xl bg-blue-600/20 border border-blue-500/40 flex items-center justify-center text-blue-400 flex-shrink-0">
+            <div className="w-9 h-9 rounded-xl bg-blue-600/20 border border-blue-500/40 flex items-center justify-center text-blue-400 shrink-0">
               <ShieldCheck className="w-5 h-5" aria-hidden="true" />
             </div>
             {!isCompact && (
@@ -166,7 +166,7 @@ export default function Sidebar({
                       }`
                     }
                   >
-                    <Icon className="w-4 h-4 flex-shrink-0" aria-hidden="true" />
+                    <Icon className="w-4 h-4 shrink-0" aria-hidden="true" />
                     {!isCompact && <span className="truncate">{item.label}</span>}
                   </NavLink>
                 );
@@ -176,7 +176,7 @@ export default function Sidebar({
         </nav>
 
         {/* Admin Profile & Logout Footer */}
-        <div className="p-3 border-t border-slate-800 space-y-2 flex-shrink-0">
+        <div className="p-3 border-t border-slate-800 space-y-2 shrink-0">
           <Link
             to="/admin/profile"
             onClick={isMobile ? onCloseMobile : undefined}
@@ -185,7 +185,7 @@ export default function Sidebar({
             }`}
             title={isCompact ? user?.name || 'Admin Profile' : undefined}
           >
-            <div className="w-8 h-8 rounded-full bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center text-xs font-bold text-white flex-shrink-0">
+            <div className="w-8 h-8 rounded-full bg-linear-to-br from-blue-500 to-indigo-600 flex items-center justify-center text-xs font-bold text-white shrink-0">
               {initials}
             </div>
             {!isCompact && (
@@ -206,7 +206,7 @@ export default function Sidebar({
               isCompact ? 'justify-center' : ''
             }`}
           >
-            <LogOut className="w-4 h-4 flex-shrink-0" aria-hidden="true" />
+            <LogOut className="w-4 h-4 shrink-0" aria-hidden="true" />
             {!isCompact && <span>Sign Out</span>}
           </button>
         </div>
@@ -218,7 +218,7 @@ export default function Sidebar({
     <>
       {/* Desktop Fixed/Collapsible Sidebar */}
       <aside
-        className={`hidden lg:flex flex-col flex-shrink-0 sticky top-0 h-screen transition-[width] duration-200 ${
+        className={`hidden lg:flex flex-col shrink-0 sticky top-0 h-screen transition-[width] duration-200 ${
           collapsed ? 'w-20' : 'w-64'
         }`}
       >
