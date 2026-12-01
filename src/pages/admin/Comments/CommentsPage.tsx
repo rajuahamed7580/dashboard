@@ -1,6 +1,6 @@
 import { useEffect, useState, useCallback } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { Search, Check, XCircle, Trash2, Eye, Sparkles } from 'lucide-react';
+import { Search, Check, XCircle, Trash2, Eye, Sparkles, PenLine } from 'lucide-react';
 import { commentService } from '../../../services/commentService';
 import { postService } from '../../../services/postService';
 import { useToast } from '../../../context/ToastContext';
@@ -235,13 +235,22 @@ export default function CommentsPage() {
             Filter, approve, reject, and moderate user and generated comments
           </p>
         </div>
-        <Link
-          to="/admin/comment-generator"
-          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-purple-600 hover:bg-purple-500 text-white text-xs font-semibold transition-colors self-start sm:self-auto"
-        >
-          <Sparkles className="w-4 h-4" aria-hidden="true" />
-          Open Comment Generator
-        </Link>
+        <div className="flex flex-wrap items-center gap-2 self-start sm:self-auto">
+          <Link
+            to="/admin/comment-generator?mode=custom"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold transition-colors"
+          >
+            <PenLine className="w-4 h-4" aria-hidden="true" />
+            Create Custom Comment
+          </Link>
+          <Link
+            to="/admin/comment-generator"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-purple-600 hover:bg-purple-500 text-white text-xs font-semibold transition-colors"
+          >
+            <Sparkles className="w-4 h-4" aria-hidden="true" />
+            Open Comment Generator
+          </Link>
+        </div>
       </div>
 
       {/* Filters */}

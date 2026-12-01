@@ -19,7 +19,23 @@ export interface GenerateCommentsResponse {
   comments: CommentItem[];
 }
 
+export interface CreateCommentPayload {
+  postId: string;
+  reviewerName: string;
+  comment: string;
+  rating: number;
+  visitDate?: string;
+  reviewerStats?: string;
+}
+
 export const commentService = {
+  createComment(payload: CreateCommentPayload) {
+    return apiFetch<ApiResponse<CommentItem>>('/comments', {
+      method: 'POST',
+      body: JSON.stringify(payload)
+    });
+  },
+
   getComments(params: CommentsQueryParams = {}) {
     const query = buildQueryString(params as Record<string, string | number | boolean | undefined>);
     return apiFetch<ApiResponse<CommentItem[]>>(`/comments${query}`);
